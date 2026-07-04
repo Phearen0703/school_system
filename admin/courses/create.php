@@ -1,0 +1,84 @@
+<?php
+$page = "courses";
+include($_SERVER['DOCUMENT_ROOT']."/school_system/admin/layouts/header.php");
+
+$sql = "SELECT id, name FROM faculties";
+$result = $conn->query($sql);
+
+?>
+
+<!-- Main Content -->
+<main class="main-content">
+    <header class="topbar">
+        <div class="search-bar">
+            <i class="fa-solid fa-search text-gray-400"></i>
+            <input type="text" placeholder="ស្វែងរកសិស្ស, វគ្គសិក្សា..." style="font-family: inherit;">
+        </div>
+
+        <div class="user-menu">
+            <div class="icon-btn">
+                <i class="fa-regular fa-bell"></i>
+                <span class="badge">៣</span>
+            </div>
+            <div class="avatar">AD</div>
+        </div>
+    </header>
+
+    <div class="dashboard-container">
+        <div id="page-create-student" class="page-content">
+            <div class="page-header">
+                <h1 class="page-title">បន្ថែមវគ្គសិក្សា</h1>
+                <a href="<?php echo $url . "faculties" ?>" class="btn-admin" style="background-color: #6b7280;"><i class="fa-solid fa-arrow-left"></i> ត្រឡប់ក្រោយ</a>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">ព័ត៌មានវគ្គសិក្សា</h2>
+                </div>
+                <div class="card-body" style="padding: 20px;">
+                    <form action="actions/upload.php" method="POST">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                            <div class="form-group">
+                                <label>ឈ្មោះ</label>
+                                <input type="text" name="name" class="form-control" placeholder="បញ្ចូលឈ្មោះ">
+                            </div>
+                           
+                            <div class="form-group">
+                                <label>សាស្ត្រាចារ្យ</label>
+                                <input type="text" name="lecturer" class="form-control" placeholder="បញ្ចូលឈ្មោះសាស្ត្រាចារ្យ">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>ជ្រើសរើសមហាវិទ្យាល័យ៖</label>
+                                <select name="faculties" class="form-control" required>
+                                    <option value="" disabled selected>សូមជ្រើសរើស...</option>
+                                    <?php
+                                    if($result->num_rows > 0){
+                                        while($row = $result->fetch_assoc()){?>
+                                       <option value="<?php echo $row['id'] ?>"><?php echo $row['name'] ?></option>
+                                    <?php
+                                        }
+                                    }
+
+                                    ?>
+                                </select>
+                            </div>
+
+                        </div>
+                        
+                        <div style="margin-top: 20px; display: flex; justify-content: flex-end;">
+                            <button type="submit" name="save" class="btn-admin">
+                                <i class="fa-solid fa-save"></i> រក្សាទុក
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+
+
+
+<?php include($_SERVER['DOCUMENT_ROOT']."/school_system/admin/layouts/footer.php"); ?>

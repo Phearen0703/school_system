@@ -3,6 +3,10 @@
 
     $hero_section = $conn->query("SELECT * FROM hero_section WHERE id = '1' LIMIT 1")->fetch_assoc();
 
+    $query = $conn->query("SELECT * FROM system_stats WHERE id = 1");
+    $stats = $query->fetch_assoc();
+
+
 
 ?>
 
@@ -63,19 +67,19 @@
     <section class="stats">
         <div class="container stats-grid">
             <div class="stat-item">
-                <h3>១៥ពាន់+</h3>
+                <h3><?php echo htmlspecialchars($stats['active_students']); ?></h3>
                 <p>សិស្សកំពុងសិក្សា</p>
             </div>
             <div class="stat-item">
-                <h3>១២០+</h3>
+                <h3><?php echo htmlspecialchars($stats['academic_programs']); ?></h3>
                 <p>កម្មវិធីសិក្សា</p>
             </div>
             <div class="stat-item">
-                <h3>៩៨%</h3>
+                <h3><?php echo htmlspecialchars($stats['employment_rate']); ?></h3>
                 <p>អត្រាទទួលបានការងារ</p>
             </div>
             <div class="stat-item">
-                <h3>៥០+</h3>
+                <h3><?php echo htmlspecialchars($stats['international_partners']); ?></h3>
                 <p>ដៃគូអន្តរជាតិ</p>
             </div>
         </div>

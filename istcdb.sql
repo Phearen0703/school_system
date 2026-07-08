@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Jul 04, 2026 at 11:59 AM
+-- Generation Time: Jul 08, 2026 at 04:29 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -67,7 +67,7 @@ CREATE TABLE `hero_section` (
 --
 
 INSERT INTO `hero_section` (`id`, `hero_title`, `hero_subtitle`, `image`) VALUES
-(1, 'កសាងអនាគតរបស់អ្នក ចាប់ផ្តើមនៅទីនេះ។', 'ចូលរួមជាមួយសហគមន៍នៃអ្នកបង្កើតថ្មី និងអ្នកដឹកនាំ។ ស្វែងរកការអប់រំកម្រិតអន្តរជាតិដែលត្រូវបានរៀបចំឡើងដើម្បីពង្រឹងសមត្ថភាពរបស់អ្នកសម្រាប់បញ្ហាប្រឈមនាពេលអនាគត។', '6a48b6ceb02195.68178707.png');
+(1, 'កសាងអនាគតរបស់អ្នក ចាប់ផ្តើមនៅទីនេះ', 'ចូលរួមជាមួយសហគមន៍នៃអ្នកបង្កើតថ្មី និងអ្នកដឹកនាំ។ ស្វែងរកការអប់រំកម្រិតអន្តរជាតិដែលត្រូវបានរៀបចំឡើងដើម្បីពង្រឹងសមត្ថភាពរបស់អ្នកសម្រាប់បញ្ហាប្រឈមនាពេលអនាគត', '6a48b6ceb02195.68178707.png');
 
 -- --------------------------------------------------------
 
@@ -80,9 +80,31 @@ CREATE TABLE `students` (
   `name` varchar(50) DEFAULT NULL,
   `years` int(11) DEFAULT NULL,
   `gpa` int(11) DEFAULT NULL,
-  `lec_id` int(11) DEFAULT NULL,
+  `fac_id` int(11) DEFAULT NULL,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `system_stats`
+--
+
+CREATE TABLE `system_stats` (
+  `id` int(11) NOT NULL,
+  `active_students` varchar(50) NOT NULL,
+  `academic_programs` varchar(50) NOT NULL,
+  `employment_rate` varchar(50) NOT NULL,
+  `international_partners` varchar(50) NOT NULL,
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `system_stats`
+--
+
+INSERT INTO `system_stats` (`id`, `active_students`, `academic_programs`, `employment_rate`, `international_partners`, `updated_at`) VALUES
+(1, '១៥ពាន់+', '១២០+', '៩៨%', '៥០០+', '2026-07-08 02:23:25');
 
 -- --------------------------------------------------------
 
@@ -133,6 +155,12 @@ ALTER TABLE `students`
   ADD PRIMARY KEY (`id`);
 
 --
+-- Indexes for table `system_stats`
+--
+ALTER TABLE `system_stats`
+  ADD PRIMARY KEY (`id`);
+
+--
 -- Indexes for table `users`
 --
 ALTER TABLE `users`
@@ -159,6 +187,12 @@ ALTER TABLE `faculties`
 --
 ALTER TABLE `students`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `system_stats`
+--
+ALTER TABLE `system_stats`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `users`
